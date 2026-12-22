@@ -2,6 +2,10 @@
 
 Outil en ligne de commande pour rapprocher des **adresses BAN** et des **parcelles cadastrales (Etalab)** à l’échelle d’un département, puis produire des artefacts **QA** et un rapport **national** d’alignement.
 
+*French national-address and cadastral-parcel matching pipeline in Rust and DuckDB Spatial, with quality checks and national aggregation.*
+
+Le projet ne se limite pas à trouver la parcelle la plus proche : il conserve le type de correspondance et un niveau de confiance déterministe afin de pouvoir inspecter les cas ambigus et évaluer la qualité des résultats. Les données intermédiaires et finales sont exportées pour l’analyse et la reproduction du pipeline.
+
 Sous-commandes :
 - `pipeline` : exécute la chaîne complète (download → prepare → match → QA → aggregate).
 - `link` : exécute le matching sur des Parquet déjà préparés (debug / one-shot).
